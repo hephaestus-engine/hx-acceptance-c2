@@ -19,6 +19,15 @@ def test_total_in_seconds(tmp_path, capsys):
     assert capsys.readouterr().out == "8100\n"
 
 
+def test_total_mixes_clock_and_unit_forms(tmp_path, capsys):
+    log = tmp_path / "work.log"
+    log.write_text("1:30  planning\n45m  review\n", encoding="utf-8")
+
+    assert main(["total", str(log), "--seconds"]) == 0
+
+    assert capsys.readouterr().out == "8100\n"
+
+
 def test_add_then_total(tmp_path, capsys):
     log = tmp_path / "work.log"
 
