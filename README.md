@@ -52,6 +52,12 @@ optional but in that order - `2h`, `45m`, `1h30m`, `90s`, `1h5m30s`. Case does
 not matter. A leading `-` makes it negative: a correction to an earlier entry
 is recorded as a negative entry, such as `-15m`, and subtracts from the total.
 
+A duration may also be written as clock time: hours, a colon, then exactly two
+digits of minutes from `00` to `59` - `1:30` is an hour and a half, `0:45` is
+45 minutes, `12:05` is 12 hours and 5 minutes. A leading `-` makes it
+negative, such as `-1:30`. A clock form with one digit of minutes (`1:5`),
+with minutes of 60 or more (`1:75`), or with seconds (`1:30:00`) is refused.
+
 `durasum add` never rewrites a log in place: it writes the new content beside
 the log and replaces it in one step, keeping every existing line byte for
 byte. Two adds at once take turns on an empty lock file it keeps beside the
