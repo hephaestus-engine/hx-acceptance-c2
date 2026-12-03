@@ -13,7 +13,7 @@ schema_version: 1
 # demo names its OWN repository here before anything else (README, "Resetting
 # a demo"), because the engine works on the repository its manifest names, and
 # scripts/seed.py refuses to file issues on any other.
-repo: "hephaestus-engine/hephaestus-demo"
+repo: "hephaestus-engine/hx-acceptance-c2"
 default_branch: main
 
 # The review rules are the reviewer's: every review prompt points at this
